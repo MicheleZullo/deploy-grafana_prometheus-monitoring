@@ -24,13 +24,13 @@ docker compose version
 
 1. Clone this repository to your localized infrastructure directory:
    ```bash
-   git clone https://github.com/MicheleZullo/Deploy-Grafana_Prometheus-Monitoring
-   cd Deploy-Grafana_Prometheus-Monitoring
+   git clone https://github.com/MicheleZullo/deploy-grafana_prometheus-monitoring
+   cd deploy-grafana_prometheus-monitoring
    ```
 2. Validate the host configuration files and infrastructure integrity.
 3. Spin up the multi-container stack in detached mode:
    ```bash
-   docker compose -f monitoring.yml up -d
+   docker compose up -d
    ```
 4. Access the unified monitoring interface via your loopback or network address on the designated standard ports.
 

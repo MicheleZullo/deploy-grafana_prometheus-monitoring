@@ -4,7 +4,6 @@ volumes:
   grafana-data:
     driver: local
 
-
 services:
   prometheus:
     image: prom/prometheus:latest
@@ -12,12 +11,12 @@ services:
     ports:
      - "9090:9090"
     volumes:
-     - /etc/prometheus:/config
+     - ./prometheus.yml:/etc/prometheus/prometheus.yml
      - prometheus-data:/prometheus
     restart: unless-stopped
     command:
-     - "--config.file=/config/prometheus.ini"
-
+     - "--config.file=/etc/prometheus/prometheus.yml"
+     - "--storage.tsdb.path=/prometheus"
 
   grafana:
     image: grafana/grafana-oss:latest
@@ -27,7 +26,6 @@ services:
     volumes:
       - grafana-data:/var/lib/grafana
     restart: unless-stopped
-
 
   node_exporter:
     image: prom/node-exporter
@@ -45,7 +43,6 @@ services:
     expose:
       - 9100
 
-
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
     container_name: cadvisor
@@ -59,7 +56,6 @@ services:
     depends_on:
       - redis
 
-  
   redis:
     image: redis:latest
     container_name: redis
